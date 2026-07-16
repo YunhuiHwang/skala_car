@@ -178,11 +178,12 @@ carList.addEventListener("click", function (event) {
   // TODO: [차량 카드 안의 수정 / 삭제 버튼 처리] 수강생 구현 #2
   const action = event.target.dataset.action;
 
+  // 버튼이 아닌 카드 영역 클릭은 무시
   if (!action) {
     return;
   }
 
-  const id = Number(event.target.dataset.id);
+  const id = Number(event.target.dataset.id); // dataset은 문자열이므로 숫자 변환
 
   if (action === "edit") {
     startEdit(id);
@@ -218,7 +219,7 @@ function getCarFromForm() {
   const year = Number(yearText);
   const mileage = Number(mileageText);
   const price = Number(priceText);
-  const maxYear = new Date().getFullYear() + 1;
+  const maxYear = new Date().getFullYear();
 
   //TODO: [입력 정보 검증 및 차량 객체 반환] 수강생 구현 #6
   if (maker === "") {
@@ -295,14 +296,18 @@ function startEdit(id) {
 // 차량 정보 삭제
 function deleteCar(id) {
   // TODO: [차량 정보 삭제] 수강생 구현 #8
+  // confirm에서 확인을 눌렀을 때만 삭제 진행
   const ok = confirm("선택한 차량을 삭제할까요?");
   if (!ok) {
     return;
   }
+
+  // 해당 id만 제외한 새 배열로 교체
   cars = cars.filter(function (car) {
     return car.id !== id;
   });
 
+  // 삭제한 차량을 수정 중이었다면 폼 초기화
   if (editingId === id) {
     resetForm();
   }

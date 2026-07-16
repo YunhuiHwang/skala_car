@@ -31,6 +31,7 @@ body {
 
   /* 입력 영역과 목록 영역을 2열로 배치한다. */
   /* TODO: [입력 영역 / 목록 영역 2열 배치 ] 수강생 구현 #1 */
+  /*grid로 2열 배치, 1fr 2fr로 입력 영역과 목록 영역 1:2 비율 구현*/
   display: grid;
   grid-template-columns: 1fr 2fr;
   gap: 20px;
@@ -57,6 +58,7 @@ body {
 
 .form-row {
   /* TODO: [form -row] 수강생 구현 #2 */
+  /*열 지정 없는 grid로 라벨과 입력 필드 1열 세로 배치*/
   display: grid;
   gap: 6px;
 }
@@ -89,6 +91,8 @@ select:focus {
 
 .button-area {
   /* TODO: [button-area] 수강생 구현 #4 */
+  /* 등록, 수정 취소 버튼을 가로로 배치하고, 
+  gap 설정해 수정 시 버튼 2개 나란히 표시되도록 구현 */
   display: flex;
   gap: 8px;
 }
@@ -123,6 +127,7 @@ button {
 
 .search-area {
   /* TODO: [search-area] 수강생 구현 #5 */
+  /*grid로 2열 배치, 2fr 1fr로 검색 영역과 필터 영역 2:1 비율 구현*/
   display: grid;
   grid-template-columns: 2fr 1fr;
   gap: 12px;
@@ -131,8 +136,9 @@ button {
 
 .car-list {
   /* TODO: [car-list] 수강생 구현 #6 */
+  /*1fr 1fr 설정으로 차량 카드를 동일 비율로 2열 배치*/
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: 1fr 1fr;
   gap: 20px;
 }
 
@@ -191,6 +197,7 @@ button {
 
 .card-actions button {
   /* TODO: [card-actions button] 수강생 구현 #9 */
+  /* flex: 1로 수정/삭제 버튼이 카드 폭을 절반씩 차지 */
   flex: 1;
   background-color: #e5e7eb;
 }
@@ -211,7 +218,13 @@ button {
 /* 화면이 좁아지면 1열로 변경한다. */
 @media (max-width: 800px) {
   /* TODO: [1열 변경] 수강생 구현 #10 */
+  /* 800px 이하에서 입력, 목록 영역을 1열로 변경(반응형)*/
   .container {
+    grid-template-columns: 1fr;
+  }
+
+  /* 좁은 화면에서는 차량 카드도 1열로 구현*/
+  .car-list {
     grid-template-columns: 1fr;
   }
 }
